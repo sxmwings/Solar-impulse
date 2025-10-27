@@ -1,117 +1,146 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🔥 Ultimate v6 – Force & Feu</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🔥 Ultimate v6.1 – Force & Feu</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <style>
-/* === THEME DEGRADE NÉON === */
 body {
   margin: 0;
   font-family: "Segoe UI", sans-serif;
-  background: radial-gradient(circle at top left, #0d0d0d, #000);
+  background: linear-gradient(135deg, #0a0a0a, #1a0000);
   color: #fff;
+  min-height: 100vh;
   overflow-x: hidden;
 }
 header {
   text-align: center;
   padding: 20px;
-  font-size: 1.8em;
+  background: linear-gradient(90deg, #ff3300, #ff9900);
+  color: #fff;
   font-weight: bold;
-  background: linear-gradient(90deg, #ff5f00, #ff8800, #ff2a00);
-  background-size: 300% 300%;
-  animation: gradientMove 6s ease infinite;
-  text-shadow: 0 0 12px rgba(255,130,0,0.8);
-}
-@keyframes gradientMove {
-  0% {background-position: 0% 50%;}
-  50% {background-position: 100% 50%;}
-  100% {background-position: 0% 50%;}
+  font-size: 1.8em;
+  letter-spacing: 1px;
+  text-shadow: 0 0 12px rgba(255, 120, 0, 0.8);
+  box-shadow: 0 0 15px rgba(255, 100, 0, 0.6);
 }
 main {
-  max-width: 1000px;
+  padding: 15px;
+  max-width: 900px;
   margin: auto;
-  padding: 20px;
+}
+h2 {
+  border-bottom: 2px solid #ff6600;
+  padding-bottom: 5px;
+  margin-top: 30px;
 }
 button {
   background: linear-gradient(90deg, #ff6600, #ff3300);
   border: none;
   border-radius: 8px;
   color: white;
-  padding: 10px 20px;
+  padding: 10px 18px;
   margin: 8px 5px;
   cursor: pointer;
   font-weight: bold;
-  transition: 0.3s;
+  transition: all 0.2s ease;
 }
-button:hover { box-shadow: 0 0 15px #ff6600; transform: scale(1.05); }
+button:hover {
+  box-shadow: 0 0 12px #ff6600;
+  transform: scale(1.05);
+}
+button:active {
+  transform: scale(0.95);
+}
 .program-card {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 100, 0, 0.4);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 15px;
   margin-bottom: 15px;
-  backdrop-filter: blur(6px);
+  backdrop-filter: blur(5px);
   transition: 0.3s;
 }
-.program-card:hover { transform: scale(1.02); box-shadow: 0 0 10px rgba(255,120,0,0.4); }
+.program-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px rgba(255, 120, 0, 0.3);
+}
 .muscle-tags {
-  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
 }
 .muscle-tag {
-  background: rgba(255, 100, 0, 0.25);
+  background: rgba(255, 100, 0, 0.3);
   border-radius: 5px;
   padding: 4px 8px;
   font-size: 0.8em;
+  white-space: nowrap;
 }
-.stats-panel, .session-modal {
+.stats-panel {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.88);
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
   justify-content: center;
   align-items: center;
   flex-direction: column;
-  z-index: 1000;
-  backdrop-filter: blur(6px);
+  z-index: 999;
 }
-.stats-content, .session-content {
-  background: rgba(25,25,25,0.95);
+.stats-content {
+  background: rgba(30, 30, 30, 0.95);
   border-radius: 12px;
   padding: 20px;
   width: 90%;
-  max-width: 650px;
-  box-shadow: 0 0 20px rgba(255,100,0,0.4);
-  position: relative;
+  max-width: 600px;
   color: white;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(255, 100, 0, 0.5);
+  position: relative;
 }
 .close-btn {
   position: absolute;
-  top: 12px;
+  top: 10px;
   right: 15px;
+  font-size: 1.3em;
   cursor: pointer;
   color: #ff6600;
-  font-weight: bold;
-  font-size: 1.2em;
 }
-canvas { width: 100% !important; height: 300px !important; margin-top: 20px; }
-.footer { text-align: center; padding: 20px; color: #888; font-size: 0.9em; }
-.series-item {
-  background: rgba(255,255,255,0.07);
-  margin: 6px 0;
-  padding: 8px;
+canvas {
+  margin-top: 20px;
+  width: 100% !important;
+  height: 300px !important;
+}
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9em;
+  color: #888;
+}
+/* Barre de progression */
+.progress-bar {
+  height: 10px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 6px;
+  overflow: hidden;
+  margin-top: 10px;
 }
-.technique {
-  font-size: 0.85em;
-  color: #ffa366;
-  margin-top: 3px;
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #ff3300, #ff9900);
+  width: 0%;
+  border-radius: 6px;
+  transition: width 0.4s ease;
 }
 </style>
 </head>
+
 <body>
-<header>🔥 Ultimate v6 – Force & Feu</header>
+<header>🔥 Ultimate v6.1 – Force & Feu</header>
 <main>
   <h2>Programmes</h2>
   <div id="programList"></div>
@@ -119,137 +148,249 @@ canvas { width: 100% !important; height: 300px !important; margin-top: 20px; }
   <button id="exportCSV">💾 Export CSV</button>
   <button id="resetApp">♻️ Réinitialiser</button>
 </main>
-
-<!-- MODAL STATISTIQUES -->
-<div class="stats-panel" id="statsPanel">
+<!-- ✅ Panneau des statistiques -->
+<div id="statsPanel" class="stats-panel">
   <div class="stats-content">
-    <div class="close-btn" id="closeStats">✖</div>
-    <h2>Statistiques d'entraînement</h2>
+    <span id="closeStats" class="close-btn">✖</span>
+    <h2>📈 Statistiques Hebdomadaires</h2>
     <canvas id="volumeChart"></canvas>
     <canvas id="muscleChart"></canvas>
+    <div class="progress-bar"><div class="progress-fill" id="weeklyProgress"></div></div>
   </div>
 </div>
 
-<!-- MODAL SEANCE DETAIL -->
-<div class="session-modal" id="sessionModal">
-  <div class="session-content">
-    <div class="close-btn" id="closeSession">✖</div>
-    <h2 id="sessionTitle"></h2>
-    <div id="sessionSeries"></div>
-  </div>
-</div>
-
-<div class="footer">© 2025 Ultimate v6 – Force & Feu</div>
+<footer class="footer">v6.1 • Ultimate – Force & Feu 🔥</footer>
 
 <script>
-(() => {
-const STATE_KEY = "ultimateForceFeu_v6";
-let state = JSON.parse(localStorage.getItem(STATE_KEY)) || { week: 1, programs: [] };
+document.addEventListener("DOMContentLoaded", () => {
 
-if (!state.programs.length) {
-  state.programs = [
+  /* --- Données de base --- */
+  const programs = [
     {
-      name: "Pectoraux & Triceps",
-      muscles: ["Pectoraux", "Triceps", "Épaules (indirect)"],
-      volume: [12000, 15000, 18000, 20000],
-      series: [
-        { exercice: "Développé couché", reps: "4x8", technique: "Progressif" },
-        { exercice: "Dips", reps: "3x12", technique: "Superset" },
-        { exercice: "Écartés poulie", reps: "3x15", technique: "Contraction lente" }
-      ]
+      name: "PUSH – Haut du corps",
+      muscles: ["Pectoraux", "Épaules", "Triceps"],
+      volume: [120, 80, 100],
     },
     {
-      name: "Dos & Biceps",
-      muscles: ["Dos", "Biceps", "Avant-bras (indirect)"],
-      volume: [11000, 14000, 17000, 19500],
-      series: [
-        { exercice: "Tractions", reps: "4x10", technique: "Pyramidal" },
-        { exercice: "Rowing barre", reps: "4x8", technique: "Tempo lent" },
-        { exercice: "Curl barre", reps: "3x12", technique: "Drop set" }
-      ]
+      name: "PULL – Dos & Biceps",
+      muscles: ["Dos", "Biceps", "Arrière d'épaule"],
+      volume: [130, 70, 90],
     },
     {
-      name: "Jambes & Core",
-      muscles: ["Quadriceps", "Ischios", "Mollets", "Abdos"],
-      volume: [15000, 18000, 21000, 24000],
-      series: [
-        { exercice: "Squat", reps: "4x10", technique: "Progressif" },
-        { exercice: "Fentes", reps: "3x12", technique: "Superset" },
-        { exercice: "Crunch lesté", reps: "3x20", technique: "Rapide" }
-      ]
-    }
+      name: "LEGS – Jambes",
+      muscles: ["Quadriceps", "Ischios", "Fessiers", "Mollets"],
+      volume: [150, 100, 90, 50],
+    },
   ];
-}
 
-function saveState() { localStorage.setItem(STATE_KEY, JSON.stringify(state)); }
-
-function renderProgramList() {
-  const container = document.getElementById("programList");
-  container.innerHTML = "";
-  state.programs.forEach((p, i) => {
-    const card = document.createElement("div");
-    card.className = "program-card";
-    card.innerHTML = `<h3>${p.name} – Semaine ${state.week}</h3>
-    <div class="muscle-tags">${p.muscles.map(m => `<div class='muscle-tag'>${m}</div>`).join("")}</div>
-    <p>Volume d'entraînement : ${p.volume[state.week-1] || 0} kg</p>`;
-    card.addEventListener("click", ()=>openSession(i));
-    container.appendChild(card);
-  });
-}
-
-function openSession(index){
-  const modal = document.getElementById("sessionModal");
-  const title = document.getElementById("sessionTitle");
-  const list = document.getElementById("sessionSeries");
-  const p = state.programs[index];
-  title.textContent = p.name;
-  list.innerHTML = p.series.map(s => `<div class='series-item'><b>${s.exercice}</b> – ${s.reps}<div class='technique'>${s.technique}</div></div>`).join("");
-  modal.style.display = "flex";
-}
-
-function closeSession(){ document.getElementById("sessionModal").style.display = "none"; }
-
-document.getElementById("closeSession").addEventListener("click", closeSession);
-document.getElementById("sessionModal").addEventListener("click", e=>{ if(e.target.id==="sessionModal") closeSession(); });
-
-const statsPanel = document.getElementById("statsPanel");
-document.getElementById("openStats").addEventListener("click", ()=>{ statsPanel.style.display="flex"; renderCharts(); });
-document.getElementById("closeStats").addEventListener("click", ()=> statsPanel.style.display="none");
-statsPanel.addEventListener("click", e=>{ if(e.target===statsPanel) statsPanel.style.display="none"; });
-
-document.getElementById("exportCSV").addEventListener("click", ()=>{
-  let csv = "Programme,Muscles,Volume Total\n";
-  state.programs.forEach(p=>{
-    const total = p.volume.reduce((a,b)=>a+b,0);
-    csv += `${p.name},"${p.muscles.join(" / ")}",${total}\n`;
-  });
-  const blob = new Blob([csv],{type:"text/csv"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href=url; a.download=`Ultimate_v6_${new Date().toISOString().split("T")[0]}.csv`; a.click();
-});
-
-document.getElementById("resetApp").addEventListener("click", ()=>{
-  if(confirm("Réinitialiser toutes les données ?")){
-    localStorage.removeItem(STATE_KEY); location.reload();
+  /* --- Rendu des programmes --- */
+  function renderProgramList() {
+    const container = document.getElementById("programList");
+    container.innerHTML = "";
+    programs.forEach((prog) => {
+      const card = document.createElement("div");
+      card.className = "program-card";
+      card.innerHTML = `
+        <h3>${prog.name}</h3>
+        <div class="muscle-tags">
+          ${prog.muscles.map(m => `<span class="muscle-tag">${m}</span>`).join("")}
+        </div>
+        <button class="start-btn">▶️ Démarrer</button>
+        <button class="intensity-btn">⚡ Intensification</button>
+      `;
+      container.appendChild(card);
+    });
   }
+
+  renderProgramList();
+
+  /* --- Ouverture et fermeture du panneau Statistiques --- */
+  const statsPanel = document.getElementById("statsPanel");
+  document.getElementById("openStats").addEventListener("click", () => {
+    statsPanel.style.display = "flex";
+    renderCharts();
+  });
+  document.getElementById("closeStats").addEventListener("click", () => {
+    statsPanel.style.display = "none";
+  });
+
+  /* --- Fonction pour afficher les graphiques --- */
+  function renderCharts() {
+    const ctx1 = document.getElementById("volumeChart").getContext("2d");
+    const ctx2 = document.getElementById("muscleChart").getContext("2d");
+
+    // Supprime les anciens graphiques s’ils existent
+    if (window.volumeChart) window.volumeChart.destroy();
+    if (window.muscleChart) window.muscleChart.destroy();
+
+    window.volumeChart = new Chart(ctx1, {
+      type: "bar",
+      data: {
+        labels: programs.map(p => p.name),
+        datasets: [{
+          label: "Volume total (kg)",
+          data: programs.map(p => p.volume.reduce((a, b) => a + b, 0)),
+        }],
+      },
+      options: {
+        plugins: {
+          legend: { display: false },
+        },
+        scales: {
+          y: { beginAtZero: true },
+        },
+      },
+    });
+
+    window.muscleChart = new Chart(ctx2, {
+      type: "radar",
+      data: {
+        labels: [
+          "Pectoraux", "Dos", "Biceps", "Triceps",
+          "Épaules", "Fessiers", "Quadriceps", "Ischios", "Mollets",
+        ],
+        datasets: [{
+          label: "Répartition musculaire",
+          data: [80, 85, 60, 70, 65, 75, 90, 70, 50],
+          borderColor: "#ff6600",
+          backgroundColor: "rgba(255,100,0,0.3)",
+        }],
+      },
+      options: {
+        scales: {
+          r: { angleLines: { color: "#555" }, grid: { color: "#777" } },
+        },
+      },
+    });
+
+    // Animation de progression hebdo
+    const progress = document.getElementById("weeklyProgress");
+    let pct = 0;
+    const goal = 85;
+    const timer = setInterval(() => {
+      if (pct < goal) {
+        pct++;
+        progress.style.width = pct + "%";
+      } else clearInterval(timer);
+    }, 15);
+  }
+
+  /* --- Sauvegarde et Reset --- */
+  document.getElementById("resetApp").addEventListener("click", () => {
+    localStorage.clear();
+    alert("Application réinitialisée !");
+    location.reload();
+  });
+
+  document.getElementById("exportCSV").addEventListener("click", () => {
+    const csv = "Programme,Volume Total\n" + programs.map(p =>
+      `${p.name},${p.volume.reduce((a,b)=>a+b,0)}`
+    ).join("\n");
+    const blob = new Blob([csv], {type: "text/csv"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "stats_ultimate.csv";
+    a.click();
+  });
+    /* === TECHNIQUES D’INTENSIFICATION === */
+  const intensifications = [
+    "Drop set 💧", "Superset 🔄", "Rest-pause ⏱️",
+    "Éccentrique lente 🐢", "Partielle 🔥", "Cluster set 💥"
+  ];
+
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("intensity-btn")) {
+      const random = intensifications[Math.floor(Math.random() * intensifications.length)];
+      alert("Technique à appliquer : " + random);
+    }
+  });
+
+  /* === MODE SÉANCE === */
+  let sessionActive = false;
+  let currentExercise = 0;
+  let timer;
+
+  document.addEventListener("click", (e) => {
+    if (e.target.classList.contains("start-btn")) {
+      if (sessionActive) return;
+      sessionActive = true;
+      currentExercise = 0;
+      startWorkout();
+    }
+  });
+
+  function startWorkout() {
+    const exercises = [
+      "Développé couché", "Pompes", "Tirage horizontal",
+      "Soulevé de terre", "Squat", "Fentes", "Crunchs"
+    ];
+
+    const sessionDiv = document.createElement("div");
+    sessionDiv.id = "sessionModal";
+    sessionDiv.style.cssText = `
+      position:fixed; inset:0; display:flex; justify-content:center; align-items:center;
+      background:rgba(0,0,0,0.85); z-index:1000;
+    `;
+    sessionDiv.innerHTML = `
+      <div style="background:#222; padding:20px 30px; border-radius:10px; text-align:center; color:white;">
+        <h2 id="exName">${exercises[currentExercise]}</h2>
+        <p id="countdown" style="font-size:2em;">30</p>
+        <button id="nextEx" style="margin-top:15px;">⏭ Suivant</button>
+        <button id="stopSession" style="margin-top:5px;background:#900;">🛑 Stop</button>
+      </div>`;
+    document.body.appendChild(sessionDiv);
+
+    let count = 30;
+    const countElem = document.getElementById("countdown");
+    timer = setInterval(() => {
+      count--;
+      countElem.textContent = count;
+      if (count <= 0) nextExercise(exercises, sessionDiv);
+    }, 1000);
+
+    document.getElementById("nextEx").onclick = () => nextExercise(exercises, sessionDiv);
+    document.getElementById("stopSession").onclick = () => endSession(sessionDiv);
+  }
+
+  function nextExercise(exercises, modal) {
+    clearInterval(timer);
+    currentExercise++;
+    if (currentExercise < exercises.length) {
+      document.getElementById("exName").textContent = exercises[currentExercise];
+      restartTimer();
+    } else {
+      alert("🎉 Séance terminée !");
+      endSession(modal);
+    }
+  }
+
+  function restartTimer() {
+    let count = 30;
+    const countElem = document.getElementById("countdown");
+    timer = setInterval(() => {
+      count--;
+      countElem.textContent = count;
+      if (count <= 0) nextExercise([""], document.getElementById("sessionModal"));
+    }, 1000);
+  }
+
+  function endSession(modal) {
+    clearInterval(timer);
+    sessionActive = false;
+    modal.remove();
+  }
+
+  /* === FERMETURE SÉCURISÉE DU PANNEAU STATS === */
+  const closeStatsBtn = document.getElementById("closeStats");
+  if (closeStatsBtn) {
+    closeStatsBtn.addEventListener("click", () => {
+      document.getElementById("statsPanel").style.display = "none";
+    });
+  }
+
 });
-
-let volumeChart, muscleChart;
-function renderCharts(){
-  const ctxV=document.getElementById("volumeChart"), ctxM=document.getElementById("muscleChart");
-  const labels=state.programs.map(p=>p.name);
-  const dataV=state.programs.map(p=>p.volume[state.week-1]||0);
-  if(volumeChart) volumeChart.destroy();
-  volumeChart=new Chart(ctxV,{type:"bar",data:{labels,datasets:[{label:`Volume semaine ${state.week}`,data:dataV,backgroundColor:["rgba(255,99,0,0.7)","rgba(255,140,0,0.7)","rgba(255,180,0,0.7)"],borderColor:"#ff6600",borderWidth:1}]},options:{scales:{y:{ticks:{color:"#fff"},grid:{color:"rgba(255,255,255,0.1)"}},x:{ticks:{color:"#fff"},grid:{color:"rgba(255,255,255,0.1)"}}},plugins:{legend:{labels:{color:"#fff"}}}}});
-  const allM=[...new Set(state.programs.flatMap(p=>p.muscles))];
-  const dataM=allM.map(m=>state.programs.reduce((sum,p)=>sum+(p.muscles.includes(m)?p.volume[state.week-1]||0:0),0)/1000);
-  if(muscleChart) muscleChart.destroy();
-  muscleChart=new Chart(ctxM,{type:"radar",data:{labels:allM,datasets:[{label:"Muscles travaillés (intensité relative)",data:dataM,backgroundColor:"rgba(255,100,0,0.3)",borderColor:"#ff6600",borderWidth:2,pointBackgroundColor:"#ff6600"}]},options:{scales:{r:{angleLines:{color:"rgba(255,255,255,0.2)"},grid:{color:"rgba(255,255,255,0.2)"},pointLabels:{color:"#fff"},ticks:{color:"#fff",backdropColor:"transparent"}}},plugins:{legend:{labels:{color:"#fff"}}}}});
-}
-
-renderProgramList();
-})();
 </script>
 </body>
 </html>
+
+
